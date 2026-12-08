@@ -1,0 +1,108 @@
+{
+  "_note": "Single source of truth for site-wide facts. Every value here is VERIFIED — in docs/01-client-research.md, or by the client's answers to the 14 open questions on 30 Nov 2026 (recorded per field as `_source: \"Client Q<n>, 30 Nov 2026\"`). Anything still unanswered lives under `open` and renders nowhere.",
+
+  "name": "Learning Inn",
+  "legalName": "Learning Inn",
+  "tagline": "Expect the best",
+  "motto": ["Faith", "Hard work", "Success"],
+  "description": "Aitchison entrance test preparation and classes for ages 3 to O Level on Upper Mall, Lahore.",
+
+  "phone": {
+    "display": "0345 4450900",
+    "e164": "+923454450900",
+    "_source": "Google Business Profile, Facebook snippet, Instagram poster (S1, S4); confirmed Client Q5, 30 Nov 2026"
+  },
+
+  "whatsapp": {
+    "number": "923454450900",
+    "display": "0345 4450900",
+    "_source": "Client Q5, 30 Nov 2026 — confirmed as the main WhatsApp line."
+  },
+
+  "address": {
+    "street": "9 Street B, Upper Mall Scheme",
+    "locality": "Lahore",
+    "region": "Punjab",
+    "postalCode": "54000",
+    "country": "PK",
+    "full": "9 Street B, Upper Mall Scheme, Lahore 54000",
+    "geo": { "lat": 31.5493167, "lng": 74.3553198 },
+    "mapsUrl": "https://share.google/e0bOWJ5bZWDGJUiMo",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.5493167,74.3553198",
+    "_single": "Client Q8, 30 Nov 2026 — there is no second centre in DHA Phase 6. This is the only address."
+  },
+
+  "hours": {
+    "display": "Monday to Friday, 2:00–7:00 PM",
+    "closedDisplay": "Saturday and Sunday — closed",
+    "lines": ["Monday to Friday — 2:00–7:00 PM", "Saturday and Sunday — closed"],
+    "schema": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "14:00",
+        "closes": "19:00"
+      }
+    ],
+    "_source": "Client Q10, 30 Nov 2026."
+  },
+
+  "teacher": {
+    "name": "Hina Adeel",
+    "experienceYears": 21,
+    "soleTeacher": true,
+    "_source": "Client Q1 and Q7, 30 Nov 2026 — 21 years of teaching experience; Hina is the only teacher at Learning Inn.",
+    "_careful": "21 is her TOTAL teaching experience. How many of those years were at Aitchison was not given, so no 'X years at Aitchison' claim is made anywhere on the site."
+  },
+
+  "fees": {
+    "publish": false,
+    "line": "We do not publish fees online. Message us on WhatsApp and we will share the current fees for your child’s programme.",
+    "_source": "Client Q6, 30 Nov 2026 — no prices on the site; contact for details."
+  },
+
+  "assessment": {
+    "isFree": false,
+    "line": "The diagnostic assessment is paid. Message us on WhatsApp and we will confirm the fee and a time.",
+    "_source": "Client Q4, 30 Nov 2026 — \"nothing free\".",
+    "_careful": "How long it takes and what the parent receives afterwards were not answered, so the site does not describe either."
+  },
+
+  "delivery": {
+    "inPersonOnly": true,
+    "line": "All classes are taught in person at the Upper Mall centre.",
+    "_source": "Client Q9, 30 Nov 2026 — no home or online tutoring."
+  },
+
+  "google": {
+    "rating": 4.9,
+    "reviewCount": 39,
+    "profileUrl": "https://share.google/e0bOWJ5bZWDGJUiMo",
+    "_source": "S1, read 1 and 5 Nov 2026. Re-check before launch.",
+    "_rule": "Displayed as text and linked to Google. NOT published as AggregateRating schema (against Google's rules)."
+  },
+
+  "social": {
+    "instagram": "https://www.instagram.com/learning_inn/",
+    "facebook": null
+  },
+
+  "announcement": {
+    "enabled": true,
+    "text": "Aitchison 2027 and 2028 batches · Diagnostic assessments open",
+    "linkLabel": "Book on WhatsApp",
+    "_rule": "Client edits this line each season."
+  },
+
+  "ageRange": "Ages 3 to O Level",
+
+  "open": {
+    "_note": "Not answered yet. Nothing here renders. These are not TBC notices on the page — the page simply says nothing about them.",
+    "results": "Client Q3 answer was \"we can get them from insta posts\" — no figures were supplied, and admission counts cannot be read reliably off image posts. The site publishes no results figure until Hina gives the numbers per year, or links the specific posts.",
+    "email": "hn.learninginn@gmail.com — spelling seen only in small poster text, never confirmed. Not shown and not in schema.",
+    "classSize": "M6 — how many children are in a class. Not among the 14 questions.",
+    "domain": "Client Q13 answer was \"maybe yes\" for learninginnhina.com. Ownership and who manages it still need a straight answer before DNS."
+  },
+
+  "disclaimer": "Learning Inn is an independent learning centre and is not affiliated with Aitchison College."
+}

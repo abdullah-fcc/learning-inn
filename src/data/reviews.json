@@ -1,0 +1,63 @@
+{
+  "_rule": "Two separate flags, because they mean different things. `publish` is the CLIENT's decision to show a review on her own site — set true for all five on 30 Nov 2026, when Hina answered question 14. `consent` is written permission from the PARENT who wrote it, which is still outstanding: her answer was that we may contact them, not that they have agreed. The page renders everything with `publish: true`. STILL TO DO BEFORE LAUNCH: every quote below is a SUMMARY of a public Google review, written by us, not the parent's own words — see each item's `_note`. Replace each with the exact wording from Google (or link the card to the review) before this goes live, so no sentence is attributed to a named person who did not write it.",
+  "_source": "Google Business Profile (S1), read 1 and 5 Nov 2026. 5 of 39 reviews were readable logged out. All five stars, 5–6 months old at the time of reading.",
+  "items": [
+    {
+      "id": "aiman-anjum",
+      "name": "Aiman Anjum",
+      "rating": 5,
+      "when": "5 months ago",
+      "consent": false,
+      "featured": true,
+      "topic": "aitchison",
+      "quote": "The mock exams closely matched the real test, and the feedback after each one helped my child manage time properly. He passed the final exam.",
+      "_note": "Paraphrased from the Google review in docs/01 §4. Replace with the reviewer's exact words once permission is recorded.",
+      "publish": true
+    },
+    {
+      "id": "anaya-feroz",
+      "name": "Anaya Feroz",
+      "rating": 5,
+      "when": "5 months ago",
+      "consent": false,
+      "topic": "teaching",
+      "quote": "Hina is kind and dedicated. The environment is positive and my child has grown in confidence.",
+      "_note": "Paraphrased from docs/01 §4.",
+      "publish": true
+    },
+    {
+      "id": "ra",
+      "name": "R. A.",
+      "rating": 5,
+      "when": "6 months ago",
+      "consent": false,
+      "topic": "young-learners",
+      "quote": "My son had strong social anxiety and he settled in well here. Study and play sit side by side, and the staff are professional.",
+      "_note": "Paraphrased from docs/01 §4.",
+      "publish": true
+    },
+    {
+      "id": "ayesha-tarar",
+      "name": "Ayesha Tarar",
+      "rating": 5,
+      "when": "6 months ago",
+      "consent": false,
+      "topic": "aitchison",
+      "quote": "Joining for Aitchison preparation was the best decision we made. The environment is friendly and motivating.",
+      "_note": "Paraphrased from docs/01 §4.",
+      "publish": true
+    },
+    {
+      "id": "namra-arif",
+      "name": "Namra Arif",
+      "rating": 5,
+      "when": "6 months ago",
+      "consent": false,
+      "topic": "play",
+      "quote": "My child loved the football sessions. A caring and committed tutor.",
+      "_note": "Paraphrased from docs/01 §4.",
+      "publish": true
+    }
+  ],
+  "_clientDecision": "Client Q14, 30 Nov 2026 — reviews may be shown, and we may contact the parents for permission to quote them."
+}

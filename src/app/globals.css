@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Learning Inn · design tokens
+   Direction: bright, friendly and rounded (ClassDojo reference, 9 Nov 2026).
+   Palette stays inside the logo: navy, teal, orange, lime — plus a coral and
+   a soft violet so the icon tiles can carry colour the way the reference does.
+   ========================================================================== */
+
+@theme {
+  /* ---- Surfaces ---- */
+  --color-bg: #FFFFFF;
+  --color-soft: #F6F7FB;        /* section tint */
+  --color-lilac: #F1F0FD;       /* promo band */
+  --color-mist: #EAF4F5;        /* brand teal tint */
+  --color-cream: #FFF6EC;       /* warm tint */
+
+  /* ---- Ink ---- */
+  --color-ink: #19203F;
+  --color-ink-muted: #5C6484;
+  --color-line: #E7E8F0;
+
+  /* ---- Brand ---- */
+  --color-brand: #2A336E;       /* Inn Navy */
+  --color-brand-hover: #1F2756;
+  --color-on-brand: #FFFFFF;
+
+  /* ---- Accents (icon tiles, pills, highlights) ---- */
+  --color-teal: #1E9AA6;
+  --color-teal-soft: #D9F0F2;
+  --color-orange: #EE7A33;
+  --color-orange-soft: #FFEADC;
+  --color-grass: #57A94A;
+  --color-grass-soft: #E4F3DF;
+  --color-coral: #E8566D;
+  --color-coral-soft: #FFE6EA;
+  --color-violet: #7A61E8;
+  --color-violet-soft: #ECE8FD;
+  --color-sun: #F2B33D;
+  --color-sun-soft: #FFF2D6;
+
+  /* ---- Site palette ----
+     Namespaced so it cannot collide with the main theme. Palette taken from
+     Rayyan's own hero attempt, pushed brighter for the Maxima reference. */
+  --color-mx-butter: #FDF0CE;   /* page */
+  --color-mx-cream: #FFF8E8;    /* cards, clouds */
+  --color-mx-brick: #F4511E;    /* the big display headlines */
+  --color-mx-coral: #FF7A59;
+  --color-mx-sun: #FFCF54;
+  --color-mx-navy: #263270;
+  --color-mx-teal: #16AFBA;
+  --color-mx-lav: #8E7BE8;
+  --color-mx-grass: #55AF48;
+  --color-mx-ink: #1B2350;
+
+  --color-whatsapp: #25D366;
+  --color-star: #F5A623;
+
+  /* ---- Type ---- */
+  --font-display: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Shape: rounder than the old system, to match the reference ---- */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  /* ---- Layout ---- */
+  --container-site: 1200px;
+  --container-wide: 1320px;
+  --container-reading: 680px;
+
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings are heavy and tight — the reference's defining type move. */
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Hand-drawn dashed connector between feature rows ---- */
+.dash-path {
+  stroke-dasharray: 6 9;
+  stroke-linecap: round;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ==========================================================================
+   Maxima variant
+   ========================================================================== */
+
+.mx { font-family: var(--font-fredoka), var(--font-jakarta), system-ui, sans-serif; }
+
+/* Heavy, tight, all-caps display — the reference's loudest move.
+ *
+ * One face for every headline in the variant: section headlines (.mx-display,
+ * which is what <Shout> renders) and card titles alike, so a heading never
+ * changes voice depending on which block it sits in. Section headlines used to
+ * be Fredoka 700, which read as a different, lighter typeface beside the cards.
+ *
+ * The weight is 400 and must stay there. Lilita One ships a single weight, so
+ * asking for 700 does not get a bolder cut — the browser synthesises one by
+ * smearing the outlines, which is exactly what it looked like.
+ */
+.mx-display,
+.mx-card-title {
+  font-family: var(--font-lilita), var(--font-fredoka), system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+}
+
+/* Soft float for the drifting clouds and shapes. */
+/* ------------------------------------------------------------------
+   Hero card geometry.
+
+   One set of numbers shared by the CSS and by Hero.tsx, so the card the
+   flip lands on and the first card of the scrolling stack are in exactly
+   the same place. Change them here and both follow.
+
+   --mx-stage-top is where the card comes to rest: centred in the space
+   between the floating nav and the bottom of the screen, so it has equal
+   room above and below.
+   ------------------------------------------------------------------ */
+:root {
+  --mx-top-inset: 80px;            /* floating nav */
+  --mx-bot-inset: 20px;            /* breathing room under the card */
+  --mx-card-h: min(62svh, 470px);
+  --mx-cloud-travel: 110px;
+  --mx-stage-top: calc(
+    var(--mx-top-inset) +
+    (100svh - var(--mx-top-inset) - var(--mx-bot-inset) - var(--mx-card-h)) / 2
+  );
+}
+@media (min-width: 640px) {
+  :root { --mx-top-inset: 96px; --mx-bot-inset: 0px; --mx-cloud-travel: 300px; }
+}
+
+@keyframes mxDrift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(22px); }
+}
+@keyframes mxBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.mx-drift { animation: mxDrift 13s ease-in-out infinite; }
+.mx-bob   { animation: mxBob 5s ease-in-out infinite; }
+
+/* The two card-field clouds sit on the edges and wander well in toward the
+   middle, so they are not pinned to the sides the whole time. */
+@keyframes mxCloudRight { 0%, 100% { transform: translateX(0) }  50% { transform: translateX(var(--mx-cloud-travel)) } }
+@keyframes mxCloudLeft  { 0%, 100% { transform: translateX(0) }  50% { transform: translateX(calc(-1 * var(--mx-cloud-travel))) } }
+.mx-cloud-l { animation: mxCloudRight 26s ease-in-out infinite; }
+.mx-cloud-r { animation: mxCloudLeft 33s ease-in-out infinite; }
+
+/* The reviews marquee. The track holds the list twice, so sliding it exactly
+   half its width lands the copy where the original started and the loop is
+   seamless. Hovering pauses it, so a quote can be read without chasing it. */
+@keyframes mxMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+/* Duration is a variable so every track can run at the same pixels-per-second
+   whatever its length — a short track on a long duration crawls. */
+.mx-marquee { animation: mxMarquee var(--mx-marquee-dur, 52s) linear infinite; }
+.mx-marquee:hover,
+.mx-marquee:focus-within { animation-play-state: paused; }
+
+/* A short wobble on hover, for the display headings.
+   
+   `transform-origin: bottom center` rather than the middle: rotating a big
+   headline about its centre lifts one end off the baseline and drops the
+   other, which reads as the line sliding. Pivoting on the baseline keeps it
+   sitting where it was and just tips. Runs once per hover and settles back to
+   0, so there is no state to leave behind if the pointer leaves mid-wobble.
+   
+   Only on devices with a real pointer. On a touchscreen `:hover` sticks after
+   a tap, so the heading would wobble when someone merely scrolled past it. */
+@keyframes mxWiggle {
+  0%   { transform: rotate(0deg)    translateY(0); }
+  20%  { transform: rotate(-1.7deg) translateY(-2px); }
+  45%  { transform: rotate(1.4deg)  translateY(1px); }
+  70%  { transform: rotate(-0.8deg) translateY(-1px); }
+  100% { transform: rotate(0deg)    translateY(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mx-wiggle { transform-origin: bottom center; }
+  .mx-wiggle:hover { animation: mxWiggle 0.55s ease-in-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-drift, .mx-bob, .mx-cloud-l, .mx-cloud-r, .mx-marquee { animation: none; }
+  .mx-wiggle:hover { animation: none; }
+}
+
+/* ==========================================================================
+   Hero illustration motion
+   The original notes specified GSAP; these are the same loops in CSS, so the
+   page stays inside the JS budget and reduced-motion is handled for free.
+   Every selector matches an id from the scene SVG.
+   ========================================================================== */
+
+#hero-svg { display: block; width: 100%; height: 100%; }
+
+/* `transform-box: fill-box` must NOT be blanket-applied: the scene's own
+   groups carry authored transforms like
+   `translate(720 700) scale(.72) translate(-720 -700)`, which resolve against
+   SVG user space. Changing their reference box rescales the whole drawing.
+   So it is opted into only by the parts that rotate or scale. */
+#sun, #mascot, #mascot-cap, #mascot-eyes, #kite, #mascot-arm-left {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes hSpin    { to      { transform: rotate(360deg) } }
+@keyframes hBreathe { 0%,100% { transform: scaleY(1) scaleX(1) } 50% { transform: scaleY(1.025) scaleX(.985) } }
+@keyframes hWave    { 0%,100% { transform: rotate(0deg) }       25% { transform: rotate(-16deg) } 75% { transform: rotate(10deg) } }
+@keyframes hBlink   { 0%,92%,100% { transform: scaleY(1) }      96% { transform: scaleY(.08) } }
+@keyframes hHop     { 0%,100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(-7px) rotate(-5deg) } }
+@keyframes hKite    { 0%,100% { transform: rotate(-5deg) }      50% { transform: rotate(6deg) } }
+@keyframes hFlyBird { 0%,100% { transform: translate(0,0) }     50% { transform: translate(-26px,12px) } }
+
+/* Clouds cross the scene: the left one drifts right, the right one drifts left. */
+@keyframes hCloudR { 0%,100% { transform: translateX(0) }   50% { transform: translateX(130px) } }
+@keyframes hCloudL { 0%,100% { transform: translateX(0) }   50% { transform: translateX(-130px) } }
+
+#cloud-1 { animation: hCloudR 12s ease-in-out infinite; }
+#cloud-2 { animation: hCloudL 15s ease-in-out infinite; }
+
+#sun   { animation: hSpin 120s linear infinite; }
+#birds { animation: hFlyBird 12s ease-in-out infinite; }
+
+#mascot          { animation: hBreathe 4.5s ease-in-out infinite; }
+#mascot-arm-left { animation: hWave 2.6s ease-in-out infinite; transform-origin: 85% 90%; }
+#mascot-eyes     { animation: hBlink 6s ease-in-out infinite; }
+#mascot-cap      { animation: hHop 3.4s ease-in-out infinite; }
+
+/* The whole kite swings about the mascot's hand, which is where the string
+   is anchored (~2% 100% of the kite group's own box). Rotating any inner part
+   on its own pivot tears the string away from the hand. */
+#kite { animation: hKite 6s ease-in-out infinite; transform-origin: 2% 100%; }
+
+/* ---- Pointer parallax ----
+   `translate` is its own property, so it composes with the authored `transform`
+   attributes instead of overwriting them. --mx/--my are set in Hero.tsx and run
+   roughly -1..1. Depth increases toward the viewer. */
+#hero-svg { --mx: 0; --my: 0; --px: 0; --py: 0; }
+
+#sun           { translate: calc(var(--mx) *  8px) calc(var(--my) *  5px); }
+#hills-back    { translate: calc(var(--mx) *  6px) calc(var(--my) *  3px); }
+#inn           { translate: calc(var(--mx) * 12px) calc(var(--my) *  7px); }
+#mascot        { translate: calc(var(--mx) * 16px) calc(var(--my) *  9px); }
+/* The kite is held in the mascot's hand, so it must parallax on exactly the
+   mascot's plane — any difference and the string tears off the hand. */
+#kite          { translate: calc(var(--mx) * 16px) calc(var(--my) *  9px); }
+/* #scene-clouds is deliberately NOT in the parallax: the clouds keep their
+   own drift and stay independent of the pointer. */
+
+#sun, #hills-back, #inn, #mascot, #kite,
+#pupil-l, #pupil-r { transition: translate 400ms cubic-bezier(.2,.7,.2,1); }
+
+/* Pupils follow the cursor inside the eye whites. */
+#pupil-l, #pupil-r { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-svg [id], #hero-svg [id] * { animation: none !important; }
+  #sun, #hills-back, #inn, #mascot, #kite,
+  #pupil-l, #pupil-r { translate: none !important; }
+}
+
+/* ==========================================================================
+   Programmes reveal  (components/site/Header.tsx)
+
+   One white card, hinged off the top-right corner of the screen: it drops in
+   from above the viewport and settles at a 3° tilt, carrying the programme
+   names at display size. The floating nav pill sits on top of it, so the
+   white behind the pill is the card itself.
+
+   Numbers read off the reference at a 1600px-wide viewport:
+
+     left edge of the card    ~780px   →  width  min(940px, 60vw + 60px)
+     first name, from the top ~178px   →  the padding-top below
+     name to name              ~58px   →  font-size × the 0.88 of .mx-display
+
+   The card is a little wider than the reference's on purpose. Its names are
+   single words — OUR STORY, FAQ, SHOP — where ours run to "Homework Help and
+   Classes", so the card has to give the longest one a line to itself at a
+   size that still reads as display type. The cap on that size and this width
+   are a pair: the font-size clamp in Header.tsx is set so the longest name
+   clears the content box here with ~30px to spare at 1600px.
+
+   The card runs past the right edge and above the top of the screen so its
+   own top edge and right corners are never in frame — the reference only ever
+   shows the left and bottom edges and the two left corners.
+   ========================================================================== */
+.mx-reveal {
+  /* Fixed, so the card can be a child of the trigger — the revealed links
+     then follow the Programmes button in the tab order, and the pointer
+     never leaves the trigger's subtree on its way down into the card.
+     z-index: -1 keeps it inside the header's layer but behind the nav pill,
+     which is how the reference stacks them. */
+  position: fixed;
+  z-index: -1;
+  top: -60px;
+  right: -60px;
+  width: min(940px, 60vw + 60px);
+  padding: clamp(180px, 16vw, 234px) clamp(40px, 4.2vw, 68px) clamp(44px, 5vw, 72px);
+  border-radius: 56px;
+  background: #fff;
+  box-shadow: 0 34px 90px rgba(25, 32, 63, 0.20);
+
+  /* Hinged on the top-right corner: closed, the card is parked square and
+     clear of the top of the screen; open, it has dropped and taken the tilt. */
+  transform-origin: 100% 0;
+  transform: translateY(-100%) rotate(0deg);
+  opacity: 0;
+  visibility: hidden;
+  /* `visibility` is discrete, so it holds `visible` for the whole duration and
+     flips only at the end — the card is seen leaving, and its links stay out
+     of the tab order while closed, which opacity alone would not do. */
+  transition:
+    transform 520ms cubic-bezier(.2, .9, .25, 1),
+    opacity 240ms ease-out,
+    visibility 520ms;
+}
+.mx-reveal[data-open='true'] {
+  transform: translateY(0) rotate(-3deg);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The names come up a beat behind the card, one after the next. */
+.mx-reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 260ms ease-out,
+    transform 380ms cubic-bezier(.2, .9, .25, 1);
+}
+.mx-reveal[data-open='true'] .mx-reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-reveal { transform: rotate(-3deg); }
+  .mx-reveal-item { transform: none; }
+}

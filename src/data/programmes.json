@@ -1,0 +1,81 @@
+{
+  "_rule": "One entry per programme. Order here is the order shown on Home and /programmes. A programme the client has flagged as not yet running carries `comingSoon: true` and says so on its chip rather than implying it is bookable today.",
+  "items": [
+    {
+      "slug": "aitchison-preparation",
+      "href": "/aitchison-preparation",
+      "title": "Aitchison Preparation",
+      "featured": true,
+      "ageChip": "Entry classes · K1 to E2",
+      "line": "Structured preparation for the Aitchison entrance test, with regular mock tests.",
+      "points": [
+        "English, Urdu, Maths and reasoning",
+        "Mock tests under real conditions",
+        "Feedback for parents after every mock"
+      ],
+      "photo": "Photo: a child sitting a mock test at a desk, 3:2",
+      "waMessage": "aitchison",
+      "_source": "Client Q2, 30 Nov 2026 — preparation runs from K1 to E2. Ages for those classes were not given, so the chip names the classes, not an age band."
+    },
+    {
+      "slug": "school-readiness",
+      "href": "/programmes/school-readiness",
+      "title": "School Readiness",
+      "ageChip": "Ages 3–5",
+      "line": "Stories, phonics, numbers and creativity for a confident start to school.",
+      "points": [
+        "Phonics and early reading",
+        "Numbers and early writing",
+        "Art, focus and fine motor skills"
+      ],
+      "photo": "Photo: young children at a low table with worksheets, 3:2",
+      "waMessage": "schoolReadiness",
+      "_open": "M6 — the 3–5 band is from S1/S2, not from the client. Not among the 14 questions."
+    },
+    {
+      "slug": "homework-help",
+      "href": "/programmes/homework-help",
+      "title": "Homework Help and Classes",
+      "ageChip": "Preschool to O Level",
+      "line": "Guided support, better understanding and confident learning.",
+      "points": [
+        "Daily homework supervision",
+        "Regular classes alongside school",
+        "Preschool to O Level"
+      ],
+      "photo": "Photo: a teacher helping a child with a notebook, 3:2",
+      "waMessage": "homework"
+    },
+    {
+      "slug": "o-a-level",
+      "href": "/programmes/o-a-level",
+      "title": "O and A Level",
+      "ageChip": "Coming soon",
+      "line": "O and A Level coaching is being set up. Message us and we will tell you when it opens.",
+      "points": [],
+      "waMessage": "oaLevel",
+      "comingSoon": true,
+      "_source": "Client Q11, 30 Nov 2026 — \"in progress / coming soon\". Subjects and boards were not named, so none are listed."
+    },
+    {
+      "slug": "english-ielts",
+      "href": "/programmes/english-ielts",
+      "title": "English and IELTS",
+      "ageChip": "Coming soon",
+      "line": "English courses and IELTS preparation are being set up. Message us and we will tell you when they open.",
+      "points": [],
+      "waMessage": "english",
+      "comingSoon": true,
+      "_source": "Client Q12, 30 Nov 2026 — \"in progress / coming soon\". Course contents were not given, so none are described."
+    },
+    {
+      "slug": "summer-camp",
+      "href": "/programmes/summer-camp",
+      "title": "Summer Camp",
+      "ageChip": "Ages 3–14",
+      "line": "Engage, explore and evolve over the summer.",
+      "points": [],
+      "waMessage": "summerCamp"
+    }
+  ]
+}
