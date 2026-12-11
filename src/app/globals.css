@@ -194,32 +194,36 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .mx-marquee:hover,
 .mx-marquee:focus-within { animation-play-state: paused; }
 
-/* A short wobble on hover, for the display headings.
+/* The hero headline arriving: each word drops in, overshoots and settles.
    
-   `transform-origin: bottom center` rather than the middle: rotating a big
-   headline about its centre lifts one end off the baseline and drops the
-   other, which reads as the line sliding. Pivoting on the baseline keeps it
-   sitting where it was and just tips. Runs once per hover and settles back to
-   0, so there is no state to leave behind if the pointer leaves mid-wobble.
+   Per word, not per letter. At this size a letter-by-letter reveal on
+   "AITCHISON ENTRANCE TEST PREPARATION" is 33 separate animations and reads
+   as a typewriter; words land as units and the line still assembles left to
+   right. The stagger is in the inline `animation-delay` each word gets.
    
-   Only on devices with a real pointer. On a touchscreen `:hover` sticks after
-   a tap, so the heading would wobble when someone merely scrolled past it. */
-@keyframes mxWiggle {
-  0%   { transform: rotate(0deg)    translateY(0); }
-  20%  { transform: rotate(-1.7deg) translateY(-2px); }
-  45%  { transform: rotate(1.4deg)  translateY(1px); }
-  70%  { transform: rotate(-0.8deg) translateY(-1px); }
-  100% { transform: rotate(0deg)    translateY(0); }
+   Each word is `inline-block` because transforms do nothing to an inline box,
+   and the spaces between them stay ordinary text nodes so the headline can
+   still wrap wherever it needs to.
+   
+   `both` fill matters: during its delay a word holds the 0% frame, so nothing
+   flashes at full size before its turn. The cubic-bezier overshoots past 1 on
+   the way out, which is what makes it a jump rather than a fade-up. */
+@keyframes mxJumpIn {
+  0%   { opacity: 0; transform: translateY(0.45em) scale(0.94); }
+  60%  { opacity: 1; transform: translateY(-0.05em) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .mx-wiggle { transform-origin: bottom center; }
-  .mx-wiggle:hover { animation: mxWiggle 0.55s ease-in-out; }
+.mx-jump > span {
+  display: inline-block;
+  animation: mxJumpIn 0.62s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mx-drift, .mx-bob, .mx-cloud-l, .mx-cloud-r, .mx-marquee { animation: none; }
-  .mx-wiggle:hover { animation: none; }
+  /* Not `animation: none` — that would leave the word at the 0% frame, which
+     is opacity 0. It has to land on its end state immediately instead. */
+  .mx-jump > span { animation-duration: 0.001ms; animation-delay: 0ms !important; }
 }
 
 /* ==========================================================================

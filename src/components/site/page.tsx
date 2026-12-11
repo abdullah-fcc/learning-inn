@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { Shell, Shout, Btn, Band, Photo, btnClass, BtnArrow, CARD_SKINS } from './ui';
 import { Cloud, SunBurst, Kite, Caterpillar, ArchStack, Blob } from './art';
@@ -32,6 +33,34 @@ import { waLink, waMessages } from '@/lib/site';
  * with the fixed header's height added as top padding so the kicker never
  * starts underneath the nav pill.
  */
+/**
+ * Wraps each word of a title in its own span so `.mx-jump` can stagger them.
+ *
+ * Only splits a plain string. A title passed as JSX (a <br />, a coloured
+ * span) comes through untouched and simply does not animate — better than
+ * trying to walk an arbitrary node tree and getting the spacing wrong.
+ *
+ * The space between words is a real text node OUTSIDE the spans. It cannot
+ * go inside one: an inline-block trims its own trailing whitespace, so a
+ * space tucked at the end of each word silently vanished and the headline
+ * rendered as AITCHISONENTRANCETESTPREPARATION. Keeping it between the spans
+ * also lets the browser break the line wherever it needs to.
+ */
+function JumpWords({ children, step = 70 }: { children: React.ReactNode; step?: number }) {
+  if (typeof children !== 'string') return <>{children}</>;
+  const words = children.split(' ');
+  return (
+    <>
+      {words.map((w, i) => (
+        <Fragment key={`${w}-${i}`}>
+          <span style={{ animationDelay: `${i * step}ms` }}>{w}</span>
+          {i < words.length - 1 ? ' ' : ''}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 export function PageHero({
   kicker, title, intro, actions, tone = 'butter', art = 0, aside, children,
 }: {
@@ -74,8 +103,8 @@ export function PageHero({
                 kicker: at 20ch of 15px text the kicker wrapped after two words
                 while the 74px heading broke onto three lines. In `ch` of its
                 own display face this is about two lines of title. */}
-            <Shout as="h1" color="navy" className={`mx-wiggle max-w-[15ch] ${kicker ? 'mt-4' : ''}`}>
-              {title}
+            <Shout as="h1" color="navy" className={`mx-jump max-w-[15ch] ${kicker ? 'mt-4' : ''}`}>
+              <JumpWords>{title}</JumpWords>
             </Shout>
 
             {intro && (
@@ -483,9 +512,9 @@ export function BigHero({
              9.2vw rather than 9.5: at 9.5 the widest line came within 11px
              of the gutter at 1512, which a font-loading difference could eat.
              9.2 leaves about 56px. */
-          className={`mx-wiggle mx-auto !leading-[0.88] !text-[clamp(38px,9.2vw,250px)] ${badge ? 'mt-8' : ''}`}
+          className={`mx-jump mx-auto !leading-[0.88] !text-[clamp(38px,9.2vw,250px)] ${badge ? 'mt-8' : ''}`}
         >
-          {title}
+          <JumpWords>{title}</JumpWords>
         </Shout>
 
         {intro && (
