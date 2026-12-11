@@ -225,7 +225,7 @@ export function PlainCard({
       {/* Links inside a card inherited the body colour and had no underline,
           so aitchison.edu.pk read as plain text. Same treatment as <Prose>. */}
       <div className="mx mt-3 text-[15px] font-medium leading-relaxed text-mx-ink/75
-        [&_a]:font-semibold [&_a]:text-mx-brick [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-mx-navy">
+        [&_a:not(.mx-styled)]:font-semibold [&_a:not(.mx-styled)]:text-mx-brick [&_a:not(.mx-styled)]:underline [&_a:not(.mx-styled)]:underline-offset-2 hover:[&_a:not(.mx-styled)]:text-mx-navy">
         {children}
       </div>
     </div>
@@ -315,7 +315,7 @@ export function Prose({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="mx mx-auto max-w-[68ch] text-[16px] font-medium leading-[1.75] text-mx-ink/80
-        [&_a]:font-semibold [&_a]:text-mx-brick [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-mx-navy
+        [&_a:not(.mx-styled)]:font-semibold [&_a:not(.mx-styled)]:text-mx-brick [&_a:not(.mx-styled)]:underline [&_a:not(.mx-styled)]:underline-offset-2 hover:[&_a:not(.mx-styled)]:text-mx-navy
         [&_h2]:mx-card-title [&_h2]:mt-12 [&_h2]:text-[26px] [&_h2]:text-mx-navy sm:[&_h2]:text-[32px]
         [&_h3]:mx-card-title [&_h3]:mt-9 [&_h3]:text-[20px] [&_h3]:text-mx-navy sm:[&_h3]:text-[24px]
         [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6

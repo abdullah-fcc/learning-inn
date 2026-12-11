@@ -98,7 +98,12 @@ export function btnClass(
   className = '',
 ) {
   const sizing = size === 'lg' ? 'min-h-[58px] px-9 text-[17px]' : 'min-h-[50px] px-7 text-[15px]';
-  return `mx group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition ${sizing} ${variants[variant]} ${className}`;
+  /* `mx-styled` is a marker, not a style: it means "this element already
+     sets its own colour". Containers that restyle every link inside them
+     (<Prose>, <PlainCard>) skip anything carrying it. Without that, a Btn
+     rendered as an <a> inside a card had its label repainted brick — which on
+     a brick button is invisible text on a plain orange pill. */
+  return `mx-styled mx group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition ${sizing} ${variants[variant]} ${className}`;
 }
 
 /** A text link that nudges its arrow on hover.
@@ -110,7 +115,7 @@ export function btnClass(
 export function ArrowLink({ href, children, external = false, event, className = '' }: {
   href: string; children: React.ReactNode; external?: boolean; event?: string; className?: string;
 }) {
-  const cls = `mx group inline-flex items-center gap-1.5 font-semibold text-mx-brick transition-colors hover:text-mx-navy ${className}`;
+  const cls = `mx-styled mx group inline-flex items-center gap-1.5 font-semibold text-mx-brick transition-colors hover:text-mx-navy ${className}`;
   const inner = (
     <>
       {children}
