@@ -74,6 +74,7 @@ export default function Page() {
         title="Aitchison entrance test preparation"
         intro="A structured course for children sitting the Aitchison College entrance test, covering English, Urdu, Maths and reasoning, with regular mock tests."
         fill="#FFFFFF"
+        mascot
         actions={
           <BookAndAsk
             message={waMessages.aitchison}

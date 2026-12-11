@@ -219,8 +219,79 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   animation: mxJumpIn 0.62s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
 }
 
+/* ---------------------------------------------------------------------------
+   The hero mascot.
+
+   The reference file drives this with GSAP + ScrollTrigger off a CDN. These
+   are the same five moves as keyframes, for the same reason the hero
+   illustration loops below are: the project has no dependencies past react,
+   and reduced motion is then handled by the one rule at the bottom instead of
+   a matchMedia branch in a script.
+
+   `transform-box: fill-box` is what makes any of this work on an SVG group.
+   Without it, transform-origin on an SVG child resolves against the whole
+   viewBox, so "50% 100%" is the bottom of the canvas rather than the bottom
+   of the shape, and the mascot swings around a point somewhere off in the
+   artboard instead of rocking on its own base.
+   --------------------------------------------------------------------------- */
+@keyframes mxMascotIn {
+  0%   { transform: translateY(42%); }
+  70%  { transform: translateY(-3%); }
+  100% { transform: translateY(0); }
+}
+@keyframes mxBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.015, 0.975); }
+}
+@keyframes mxWave {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(17deg); }
+}
+@keyframes mxCapHop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+/* Open for almost the whole cycle; the shut frames are a sliver of it, which
+   is what makes it read as a blink rather than a slow wink. */
+@keyframes mxBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97%      { transform: scaleY(0.08); }
+}
+
+.mx-mascot {
+  display: block;
+  animation: mxMascotIn 1s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+}
+.mx-mascot-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mxBreathe 2s ease-in-out infinite;
+}
+.mx-mascot-arm {
+  transform-box: fill-box;
+  /* The shoulder, not the middle of the arm: pivoting at the centre makes the
+     hand and the shoulder swing in opposite directions, which reads as the
+     arm sliding rather than waving. */
+  transform-origin: 18% 96%;
+  animation: mxWave 1s ease-in-out infinite;
+}
+.mx-mascot-cap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mxCapHop 0.9s ease-in-out infinite;
+}
+.mx-mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mxBlink 5.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mx-drift, .mx-bob, .mx-cloud-l, .mx-cloud-r, .mx-marquee { animation: none; }
+  .mx-mascot-breathe, .mx-mascot-arm, .mx-mascot-cap, .mx-mascot-eyes { animation: none; }
+  /* Not `none`: that would strand the entrance on its 0% frame, 42% down the
+     page, so the mascot would sit buried in the clouds. */
+  .mx-mascot { animation-duration: 0.001ms; }
   /* Not `animation: none` — that would leave the word at the 0% frame, which
      is opacity 0. It has to land on its end state immediately instead. */
   .mx-jump > span { animation-duration: 0.001ms; animation-delay: 0ms !important; }

@@ -3,6 +3,9 @@
  *   brick #F4511E · lav #8E7BE8 · teal #16AFBA · grass #55AF48
  *   navy  #263270 · sun #FFCF54 · cream #FFF8E8 · white
  *
+ * The cap is a grass board on a teal lip in both mascots; it was teal on
+ * lavender until the purple was dropped.
+ *
  * The scene used to carry four colours that were in no token — #FF7A59 (a
  * washed-out coral on the sun, the house, the kite and the tassel), #C9BCF5
  * (a pale lavender on the back hills), #0E8A93 (the cap band) and #10163F
@@ -76,8 +79,10 @@ export function HeroScene({ className = '' }: { className?: string }) {
       </g>
       <path id="mascot-body" d="M520 900 C520 560 610 270 790 270 C970 270 1060 560 1060 900 Z" fill="#263270" />
       <g id="mascot-cap" transform="rotate(-10 790 262)">
-      <rect x="752" y="258" width="76" height="28" rx="5" fill="#8E7BE8" />
-      <polygon points="712,258 790,228 868,258 790,288" fill="#16AFBA" />
+      {/* Grass board, teal lip — matching the hero mascot on the programme
+          pages. The lavender band is gone. */}
+      <rect x="752" y="258" width="76" height="28" rx="5" fill="#16AFBA" />
+      <polygon points="712,258 790,228 868,258 790,288" fill="#55AF48" />
       <path d="M790 258 L852 272 L852 318" fill="none" stroke="#F4511E" strokeWidth="6" strokeLinecap="round" />
       <circle cx="852" cy="322" r="9" fill="#F4511E" />
       </g>

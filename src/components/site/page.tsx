@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Shell, Shout, Btn, Band, Photo, btnClass, BtnArrow, CARD_SKINS } from './ui';
 import { Cloud, SunBurst, Kite, Caterpillar, ArchStack, Blob } from './art';
 import { CloudDrift } from './CloudDrift';
+import { Mascot } from './Mascot';
 import { IconCheck, IconChevronDown } from '../icons';
 import { waLink, waMessages } from '@/lib/site';
 
@@ -449,7 +450,7 @@ export function Split({
  * sitting on a line instead of as the join between two bands.
  */
 export function BigHero({
-  badge, title, intro, actions, fill = '#FFFFFF', tint,
+  badge, title, intro, actions, fill = '#FFFFFF', tint, mascot = false,
 }: {
   badge?: string;
   title: React.ReactNode;
@@ -459,6 +460,8 @@ export function BigHero({
   fill?: string;
   /** The back cloud bank's shade. Defaults to `fill`, i.e. one flat colour. */
   tint?: string;
+  /** Show the waving mascot in the bottom-left, peeking out of the clouds. */
+  mascot?: boolean;
 }) {
   return (
     /* Fills the screen the way the home hero does.
@@ -474,7 +477,7 @@ export function BigHero({
        viewport when a long title wraps to four lines on a short laptop. */
     <section className="relative flex min-h-[88svh] flex-col justify-center overflow-hidden bg-mx-butter pt-28 sm:min-h-[92svh] sm:pt-32 lg:pt-36">
       {/* Bottom padding clears the cloud edge, which is up to 190px deep. */}
-      <Shell className="relative pb-[115px] text-center sm:pb-[180px] lg:pb-[210px]">
+      <Shell className="relative z-20 pb-[115px] text-center sm:pb-[180px] lg:pb-[210px]">
         {badge && (
           <p className="mx mx-auto w-fit rounded-full bg-mx-sun px-6 py-2.5 text-[13px] font-bold uppercase tracking-[0.18em] text-mx-navy sm:text-[15px]">
             {badge}
@@ -509,10 +512,11 @@ export function BigHero({
              Measured: 52px overflowed a 360px screen, and the sm step was
              flush to the pixel at 640. A clamp has no cliff to land on.
              
-             9.2vw rather than 9.5: at 9.5 the widest line came within 11px
-             of the gutter at 1512, which a font-loading difference could eat.
-             9.2 leaves about 56px. */
-          className={`mx-jump mx-auto !leading-[0.88] !text-[clamp(38px,9.2vw,250px)] ${badge ? 'mt-8' : ''}`}
+             Pulled back from 9.2vw once the mascot arrived: at that size the
+             headline ran the full width of the Shell and the mascot had to
+             share the bottom-left corner with a descender. 6.4vw is about
+             97px at 1512 and still sets this title in two lines. */
+          className={`mx-jump mx-auto !leading-[0.88] !text-[clamp(34px,6.4vw,156px)] ${badge ? 'mt-8' : ''}`}
         >
           <JumpWords>{title}</JumpWords>
         </Shout>
@@ -528,11 +532,34 @@ export function BigHero({
         )}
       </Shell>
 
+      {/* Explicit layers, because all three of these are positioned and DOM
+          order alone would paint the mascot over the headline:
+            z-0  mascot   — behind everything, cropped by the clouds
+            z-10 clouds   — hide its feet, so it reads as standing in them
+            z-20 the text — always on top
+          Hidden below sm: at 390px a mascot in the corner and centred type
+          are fighting for the same space, and the type wins. */}
+      {mascot && (
+        <div
+          /* Sits well ABOVE the section floor, not on it.
+          
+             The SVG is 460x540 but the drawing only starts a fifth of the way
+             down it — the cap tops out at y=112 — so a box anchored at
+             bottom-0 spends its first 80px on empty canvas and parks the whole
+             character inside the clouds. Measured at 1512: the drawing ran
+             513..808 with the cloud crest at 655, which left the cap and
+             nothing else. Lifting it puts the cloud line across the chest. */
+          className="pointer-events-none absolute bottom-[115px] left-[1%] z-0 hidden w-[clamp(200px,22vw,390px)] sm:block lg:bottom-[150px]"
+        >
+          <Mascot />
+        </div>
+      )}
+
       {/* Two banks of cloud sliding opposite ways as the section scrolls
           past, so the band below is revealed from behind weather rather than
           from under a line. The front bank's flat bar keeps the join opaque at
           every offset — see CloudDrift. */}
-      <CloudDrift fill={fill} tint={tint} />
+      <CloudDrift fill={fill} tint={tint} className="z-10 h-[90px] sm:h-[150px] lg:h-[190px]" />
     </section>
   );
 }
