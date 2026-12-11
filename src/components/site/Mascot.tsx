@@ -22,7 +22,7 @@
 export function Mascot({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 460 540"
+      viewBox="0 0 460 660"
       className={`mx-mascot ${className}`}
       aria-hidden="true"
       focusable="false"
@@ -41,13 +41,21 @@ export function Mascot({ className = '' }: { className?: string }) {
           <circle cx="362" cy="200" r="27" fill="#263270" />
         </g>
 
-        <path d="M14 540 C14 340 78 150 190 150 C302 150 362 340 362 540 Z" fill="#263270" />
+        {/* The body runs to y=660, not 540. The drawing ends at 540, but the
+            cloud edge it stands in is not a straight line — its valleys fall
+            about 87px below its crests — so a body that stopped where the
+            artwork does showed its own cut-off bottom edge through every
+            valley, and the mascot read as a sticker floating on the clouds
+            rather than standing in them. The extra 120 units are never seen;
+            they are always behind the weather. */}
+        <path d="M14 660 C14 340 78 150 190 150 C302 150 362 340 362 660 Z" fill="#263270" />
 
         <g className="mx-mascot-cap" transform="rotate(-8 200 140)">
-          {/* Grass board with a teal lip. Was a teal board on a lavender
-              band; the purple is gone and the cap reads green. */}
+          {/* One colour, the original teal. The band keeps its own element so
+              the lip can come back, but it is the same fill as the board, so
+              the cap reads as a single flat shape. */}
           <rect x="158" y="140" width="76" height="28" rx="4" fill="#16AFBA" />
-          <polygon points="118,140 196,112 274,140 196,168" fill="#55AF48" />
+          <polygon points="118,140 196,112 274,140 196,168" fill="#16AFBA" />
           <path
             d="M196 140 L256 153 L256 194"
             fill="none"

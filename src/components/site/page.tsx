@@ -548,8 +548,14 @@ export function BigHero({
              bottom-0 spends its first 80px on empty canvas and parks the whole
              character inside the clouds. Measured at 1512: the drawing ran
              513..808 with the cloud crest at 655, which left the cap and
-             nothing else. Lifting it puts the cloud line across the chest. */
-          className="pointer-events-none absolute bottom-[115px] left-[1%] z-0 hidden w-[clamp(200px,22vw,390px)] sm:block lg:bottom-[150px]"
+             nothing else.
+             
+             60px rather than the 150 this started at, because the SVG now
+             carries 120 units of extra body below the drawing (see Mascot).
+             That lengthens the box downward, so a smaller offset puts the
+             face at the same height while the body still reaches past the
+             deepest cloud valley. */
+          className="pointer-events-none absolute bottom-[95px] left-[1%] z-0 hidden w-[clamp(200px,22vw,390px)] sm:block"
         >
           <Mascot />
         </div>
