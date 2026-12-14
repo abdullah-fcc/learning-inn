@@ -639,7 +639,7 @@ export function SkyWord({
           as the clamp changes the type size. */}
       <div className="relative mx-auto w-fit">
         <Tag
-          className="mx-cloudy relative text-center leading-[0.9] text-[clamp(56px,15vw,280px)]"
+          className="mx-cloudy relative text-center leading-[0.9] text-[clamp(56px,15vw,280px)] [filter:drop-shadow(0_4px_4px_rgba(27,35,80,0.10))]"
           style={{
             color: stroke,
             WebkitTextStroke: `0.026em ${stroke}`,
@@ -664,22 +664,26 @@ export function SkyWord({
             fills the outline's transparent counters and there is no overlap
             to see. They sit high enough to cut into the feet of K1 and E2 —
             dropped below the baseline they read as a bank parked under the
-            word rather than the word standing in cloud. */}
+            word rather than the word standing in cloud.
+            
+            The shadow is on the CLUSTER, not on each cloud: per-cloud, every
+            puff casts onto the one next to it and the overlaps turn into
+            grey seams. One filter on the row shadows the union. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-14%] left-[-5%] flex w-[34%] items-end"
+          className="pointer-events-none absolute bottom-[-8%] left-[-9%] flex w-[46%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
         >
-          <Cloud fill="#FFFFFF" className="w-[42%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[9%] w-[52%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[36%]" />
+          <Cloud fill="#FFFFFF" className="w-[32%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[60%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[7%] w-[38%]" />
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-16%] right-[-6%] flex w-[36%] items-end"
+          className="pointer-events-none absolute bottom-[-10%] right-[-10%] flex w-[48%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
         >
-          <Cloud fill="#FFFFFF" className="w-[38%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[50%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[9%] w-[44%]" />
+          <Cloud fill="#FFFFFF" className="w-[36%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[7%] w-[58%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[42%]" />
         </div>
       </div>
     </div>
