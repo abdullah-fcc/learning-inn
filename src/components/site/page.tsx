@@ -649,26 +649,37 @@ export function SkyWord({
           {children}
         </Tag>
 
-        {/* One bank, not clouds placed one at a time.
+        {/* Two clusters, one at each end, and nothing under the middle.
         
-            Each used to be absolutely positioned with its own `bottom`, which
-            is why they drifted off the ends of the word at different heights.
-            This is a single flex row pinned across it: `items-start` lines
-            every cloud up on ONE top edge whatever its width, so they read as
-            a cloud line instead of scattered puffs, and `justify-between`
-            drops them under K1, TO and E2 with no per-cloud tuning.
+            Three overlapping puffs per cluster rather than one cloud: a
+            single shape at this size reads as a blob, three at different
+            widths and heights overlap into something with a silhouette.
+            
+            Each cluster is its own flex row with `items-end`, so the puffs
+            share a baseline and the cluster can be placed as one unit — the
+            earlier version positioned every cloud separately and they drifted
+            apart at different heights whenever the type scaled.
             
             In FRONT of the letters, not behind: behind, a white cloud just
             fills the outline's transparent counters and there is no overlap
-            to see. The middle one is hidden on a phone, where three across
-            255px of word is clutter. */}
+            to see. They sit high enough to cut into the feet of K1 and E2 —
+            dropped below the baseline they read as a bank parked under the
+            word rather than the word standing in cloud. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[-4%] bottom-[-34%] flex items-start justify-between"
+          className="pointer-events-none absolute bottom-[-14%] left-[-5%] flex w-[34%] items-end"
         >
-          <Cloud fill="#FFFFFF" className="w-[20%]" />
-          <Cloud fill="#FFFFFF" className="hidden w-[14%] sm:block" />
-          <Cloud fill="#FFFFFF" className="w-[22%]" />
+          <Cloud fill="#FFFFFF" className="w-[42%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[9%] w-[52%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[36%]" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-16%] right-[-6%] flex w-[36%] items-end"
+        >
+          <Cloud fill="#FFFFFF" className="w-[38%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[50%]" />
+          <Cloud fill="#FFFFFF" className="-ml-[9%] w-[44%]" />
         </div>
       </div>
     </div>
