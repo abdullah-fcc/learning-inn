@@ -651,9 +651,14 @@ export function SkyWord({
 
         {/* Two clusters, one at each end, and nothing under the middle.
         
-            Three overlapping puffs per cluster rather than one cloud: a
-            single shape at this size reads as a blob, three at different
-            widths and heights overlap into something with a silhouette.
+            Two clouds per cluster, with a gap — not three overlapping. Run
+            together with negative margins they merge into one continuous
+            mass and read as a row of lumps; set apart, each keeps its own
+            rounded silhouette. One small, one big, mirrored left to right.
+            
+            Sized so the big one clips roughly the bottom quarter of the
+            letters. At 46% of the word it reached halfway up and buried the
+            K's leg and the 1 entirely.
             
             Each cluster is its own flex row with `items-end`, so the puffs
             share a baseline and the cluster can be placed as one unit — the
@@ -671,19 +676,17 @@ export function SkyWord({
             grey seams. One filter on the row shadows the union. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-8%] left-[-9%] flex w-[46%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
+          className="pointer-events-none absolute bottom-[-27%] left-[-7%] flex w-[38%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
         >
-          <Cloud fill="#FFFFFF" className="w-[32%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[60%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[7%] w-[38%]" />
+          <Cloud fill="#FFFFFF" className="w-[34%]" />
+          <Cloud fill="#FFFFFF" className="ml-[3%] w-[63%]" />
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-10%] right-[-10%] flex w-[48%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
+          className="pointer-events-none absolute bottom-[-29%] right-[-8%] flex w-[40%] items-end [filter:drop-shadow(0_9px_14px_rgba(27,35,80,0.13))]"
         >
-          <Cloud fill="#FFFFFF" className="w-[36%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[7%] w-[58%]" />
-          <Cloud fill="#FFFFFF" className="-ml-[8%] w-[42%]" />
+          <Cloud fill="#FFFFFF" className="w-[62%]" />
+          <Cloud fill="#FFFFFF" className="ml-[3%] w-[35%]" />
         </div>
       </div>
     </div>
