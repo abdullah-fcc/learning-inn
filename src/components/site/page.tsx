@@ -615,10 +615,11 @@ export function TaughtBy({
  * word, so the `color` is set to the stroke colour first and only then
  * overridden.
  *
- * The clouds sit behind, in the corners, and are sized in % of this block so
- * they keep their position relative to the word rather than sliding about as
- * the viewport changes. They are white and static — no drift class — which
- * means the band underneath cannot be white.
+ * Two small white clouds sit in FRONT of the word, one under its first
+ * characters and one over the tail of its last, so the word reads as sinking
+ * into them. They are static — no drift class — and sized against the word
+ * rather than the band, so they hold their place as the type scales. White
+ * means the band underneath cannot also be white.
  */
 export function SkyWord({
   children, as: Tag = 'h2', stroke = '#263270',
@@ -628,30 +629,42 @@ export function SkyWord({
   stroke?: string;
 }) {
   return (
-    <div className="relative isolate py-6 sm:py-10">
-      {/* White, and still. They were butter and cream because the band was
-          white and white-on-white is nothing; the band is cream now, so the
-          clouds can be the real thing. The two drift classes are gone — these
-          sit in the corners and stay there. The lower pair are kept inside
-          the block rather than hanging below it, where they ran over the
-          first line of the paragraph underneath. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Cloud fill="#FFFFFF" className="absolute left-[-4%] top-[0%] w-[30%]" />
-        <Cloud fill="#FFFFFF" className="absolute right-[-5%] top-[6%] w-[32%]" />
-        <Cloud fill="#FFFFFF" className="absolute bottom-[4%] left-[8%] hidden w-[26%] sm:block" />
-        <Cloud fill="#FFFFFF" className="absolute bottom-[2%] right-[6%] hidden w-[24%] sm:block" />
-      </div>
+    <div className="py-8 sm:py-12">
+      {/* `w-fit` is what makes the clouds land where they are meant to. The
+          wrapper hugs the word, so a percentage offset is a percentage of the
+          WORD — put the clouds on the block instead and they slide along it
+          as the clamp changes the type size. */}
+      <div className="relative mx-auto w-fit">
+        <Tag
+          className="mx-cloudy relative text-center leading-[0.9] text-[clamp(56px,15vw,280px)]"
+          style={{
+            color: stroke,
+            WebkitTextStroke: `0.026em ${stroke}`,
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
+          {children}
+        </Tag>
 
-      <Tag
-        className="mx-cloudy relative text-center leading-[0.9] text-[clamp(56px,15vw,280px)]"
-        style={{
-          color: stroke,
-          WebkitTextStroke: `0.026em ${stroke}`,
-          WebkitTextFillColor: 'transparent',
-        }}
-      >
-        {children}
-      </Tag>
+        {/* In FRONT of the letters, not behind, so they cut into the bottom of
+            the word and it reads as sinking into cloud. Behind, a white cloud
+            just fills the outline's transparent counters and the effect is
+            lost. Small, and sitting low: at a third of this width they
+            swallowed K1 and E2 whole instead of clipping their feet.
+            
+            Smaller below sm even though the proportions are identical — the
+            cloud covers the same bottom quarter of the word at every size,
+            but at 58px type the bumps are chunky enough that the same
+            fraction reads as a much heavier cover. */}
+        <Cloud
+          fill="#FFFFFF"
+          className="pointer-events-none absolute bottom-[-34%] left-[-1%] w-[14%] sm:bottom-[-26%] sm:left-[-2%] sm:w-[21%]"
+        />
+        <Cloud
+          fill="#FFFFFF"
+          className="pointer-events-none absolute bottom-[-38%] right-[-2%] w-[15%] sm:bottom-[-30%] sm:right-[-3%] sm:w-[23%]"
+        />
+      </div>
     </div>
   );
 }

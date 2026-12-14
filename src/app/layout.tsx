@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Fredoka, Lilita_One, Chewy } from 'next/font/google';
+import { Plus_Jakarta_Sans, Fredoka, Lilita_One, Titan_One } from 'next/font/google';
 import { SITE_URL, site, organizationSchema, websiteSchema } from '@/lib/site';
 import { CurtainProvider } from '@/components/Curtain';
 import { Header } from '@/components/site/Header';
@@ -25,20 +25,19 @@ const lilita = Lilita_One({
 
 /* The cloud word only — see .mx-cloudy in globals.css.
    
-   Chewy rather than Lilita, which is condensed with flat terminals and
-   outlined at 227px reads as a stencil. Chewy's letters are irregular puffy
-   bubbles, which is the shape we are after.
+   Titan One: upright, chunky and rounded, and the face the client's own
+   reference file uses for its hero. It replaced Chewy, which is puffy but
+   leans.
    
-   And rather than Baloo 2, which was the first attempt: Baloo builds its
-   glyphs from overlapping contours that are never boolean-merged, so
-   `-webkit-text-stroke` draws the hidden seams and the K, E and 2 all came
-   out with lines through them. Sniglet and Bubblegum Sans have the same
-   problem in the O. Checked all of them stroked, side by side, before
-   picking. */
-const chewy = Chewy({
+   Both were picked by rendering candidates STROKED. A face whose glyphs are
+   built from overlapping, unmerged contours draws its hidden seams under
+   `-webkit-text-stroke` — Baloo 2, Baloo Bhaijaan 2, Modak, Lemon, Shantell
+   Sans and Sniglet all came out with lines through the letters. Filled type
+   hides this completely. */
+const titan = Titan_One({
   subsets: ['latin'],
   weight: '400',
-  variable: '--font-chewy',
+  variable: '--font-titan',
   display: 'swap',
 });
 
@@ -69,7 +68,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${lilita.variable} ${chewy.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${fredoka.variable} ${lilita.variable} ${titan.variable} ${jakarta.variable}`}>
       <body className="mx bg-mx-cream text-mx-ink">
         <script
           type="application/ld+json"
