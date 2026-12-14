@@ -615,9 +615,10 @@ export function TaughtBy({
  * word, so the `color` is set to the stroke colour first and only then
  * overridden.
  *
- * The clouds sit behind and are sized in % of this block, so they keep their
- * position relative to the word rather than drifting across it as the
- * viewport changes. Butter on white, because white-on-white is nothing.
+ * The clouds sit behind, in the corners, and are sized in % of this block so
+ * they keep their position relative to the word rather than sliding about as
+ * the viewport changes. They are white and static — no drift class — which
+ * means the band underneath cannot be white.
  */
 export function SkyWord({
   children, as: Tag = 'h2', stroke = '#263270',
@@ -628,15 +629,21 @@ export function SkyWord({
 }) {
   return (
     <div className="relative isolate py-6 sm:py-10">
+      {/* White, and still. They were butter and cream because the band was
+          white and white-on-white is nothing; the band is cream now, so the
+          clouds can be the real thing. The two drift classes are gone — these
+          sit in the corners and stay there. The lower pair are kept inside
+          the block rather than hanging below it, where they ran over the
+          first line of the paragraph underneath. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Cloud fill="#FDF0CE" className="mx-cloud-l absolute left-[-2%] top-[2%] w-[26%]" />
-        <Cloud fill="#FDF0CE" className="mx-cloud-r absolute right-[-3%] top-[18%] w-[30%]" />
-        <Cloud fill="#FFF8E8" className="absolute left-[24%] bottom-[-4%] w-[34%]" />
-        <Cloud fill="#FFF8E8" className="absolute right-[18%] top-[-6%] hidden w-[20%] sm:block" />
+        <Cloud fill="#FFFFFF" className="absolute left-[-4%] top-[0%] w-[30%]" />
+        <Cloud fill="#FFFFFF" className="absolute right-[-5%] top-[6%] w-[32%]" />
+        <Cloud fill="#FFFFFF" className="absolute bottom-[4%] left-[8%] hidden w-[26%] sm:block" />
+        <Cloud fill="#FFFFFF" className="absolute bottom-[2%] right-[6%] hidden w-[24%] sm:block" />
       </div>
 
       <Tag
-        className="mx-display relative text-center leading-[0.85] text-[clamp(56px,15vw,280px)]"
+        className="mx-cloudy relative text-center leading-[0.9] text-[clamp(56px,15vw,280px)]"
         style={{
           color: stroke,
           WebkitTextStroke: `0.026em ${stroke}`,

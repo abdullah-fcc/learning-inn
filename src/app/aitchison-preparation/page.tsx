@@ -73,7 +73,7 @@ export default function Page() {
       <BigHero
         title="Aitchison entrance test preparation"
         intro="A structured course for children sitting the Aitchison College entrance test, covering English, Urdu, Maths and reasoning, with regular mock tests."
-        fill="#FFFFFF"
+        fill="#FFF8E8"
         mascot
         actions={
           <BookAndAsk
@@ -84,13 +84,13 @@ export default function Page() {
       />
 
       {/* Entry classes: what IS confirmed, stated plainly, with the age
-          question handed to WhatsApp rather than guessed at. White, because
-          the cloud edge above is white and has to be the same colour as the
+          question handed to WhatsApp rather than guessed at. Cream, because
+          the cloud edge above is cream and has to be the same colour as the
           band it hands over to. */}
       {/* "K1 to E2" is the one fact a parent is hunting for on this page, so
           it is the whole band: set enormous as an outline, in cloud, with
           everything else moved below it. */}
-      <Band tone="white">
+      <Band tone="cream">
         <Shell>
           <p className="mx text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-mx-brick sm:text-[15px]">
             Who it is for

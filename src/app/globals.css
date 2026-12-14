@@ -219,6 +219,22 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   animation: mxJumpIn 0.62s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
 }
 
+/* The cloud word. Rounder and puffier than .mx-display: Lilita is condensed
+   with flat terminals, and an outline of it reads as a stencil. Chewy's
+   letters are irregular bubbles, so the same outline reads as cloud.
+   
+   The face also has to survive being stroked. Fonts built from overlapping,
+   unmerged contours — Baloo 2, Sniglet, Bubblegum Sans — draw their internal
+   seams when `-webkit-text-stroke` is applied, so the letters come out with
+   lines through them. Chewy does not. Test any replacement STROKED, not
+   filled; filled hides the problem completely. */
+.mx-cloudy {
+  font-family: var(--font-chewy), var(--font-lilita), system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
 /* ---------------------------------------------------------------------------
    The hero mascot.
 
