@@ -615,11 +615,14 @@ export function TaughtBy({
  * word, so the `color` is set to the stroke colour first and only then
  * overridden.
  *
- * Two small white clouds sit in FRONT of the word, one under its first
- * characters and one over the tail of its last, so the word reads as sinking
- * into them. They are static — no drift class — and sized against the word
- * rather than the band, so they hold their place as the type scales. White
- * means the band underneath cannot also be white.
+ * The padding is asymmetric: the cloud bank hangs about a third of the word's
+ * height below it, so the space underneath has to clear that or the clouds
+ * land on the first line of whatever follows.
+ *
+ * A bank of small white clouds sits in FRONT of the word, clipping its feet,
+ * so it reads as sinking into them. Static — no drift class — and sized
+ * against the word rather than the band, so they hold their place as the type
+ * scales. White means the band underneath cannot also be white.
  */
 export function SkyWord({
   children, as: Tag = 'h2', stroke = '#263270',
@@ -629,7 +632,7 @@ export function SkyWord({
   stroke?: string;
 }) {
   return (
-    <div className="py-8 sm:py-12">
+    <div className="pb-20 pt-8 sm:pb-28 sm:pt-12">
       {/* `w-fit` is what makes the clouds land where they are meant to. The
           wrapper hugs the word, so a percentage offset is a percentage of the
           WORD — put the clouds on the block instead and they slide along it
@@ -646,24 +649,27 @@ export function SkyWord({
           {children}
         </Tag>
 
-        {/* In FRONT of the letters, not behind, so they cut into the bottom of
-            the word and it reads as sinking into cloud. Behind, a white cloud
-            just fills the outline's transparent counters and the effect is
-            lost. Small, and sitting low: at a third of this width they
-            swallowed K1 and E2 whole instead of clipping their feet.
+        {/* One bank, not clouds placed one at a time.
+        
+            Each used to be absolutely positioned with its own `bottom`, which
+            is why they drifted off the ends of the word at different heights.
+            This is a single flex row pinned across it: `items-start` lines
+            every cloud up on ONE top edge whatever its width, so they read as
+            a cloud line instead of scattered puffs, and `justify-between`
+            drops them under K1, TO and E2 with no per-cloud tuning.
             
-            Smaller below sm even though the proportions are identical — the
-            cloud covers the same bottom quarter of the word at every size,
-            but at 58px type the bumps are chunky enough that the same
-            fraction reads as a much heavier cover. */}
-        <Cloud
-          fill="#FFFFFF"
-          className="pointer-events-none absolute bottom-[-34%] left-[-1%] w-[14%] sm:bottom-[-26%] sm:left-[-2%] sm:w-[21%]"
-        />
-        <Cloud
-          fill="#FFFFFF"
-          className="pointer-events-none absolute bottom-[-38%] right-[-2%] w-[15%] sm:bottom-[-30%] sm:right-[-3%] sm:w-[23%]"
-        />
+            In FRONT of the letters, not behind: behind, a white cloud just
+            fills the outline's transparent counters and there is no overlap
+            to see. The middle one is hidden on a phone, where three across
+            255px of word is clutter. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[-4%] bottom-[-34%] flex items-start justify-between"
+        >
+          <Cloud fill="#FFFFFF" className="w-[20%]" />
+          <Cloud fill="#FFFFFF" className="hidden w-[14%] sm:block" />
+          <Cloud fill="#FFFFFF" className="w-[22%]" />
+        </div>
       </div>
     </div>
   );
