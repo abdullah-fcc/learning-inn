@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Band, Shell, Btn, btnClass, BtnArrow, CARD_SKINS } from '@/components/site/ui';
 import {
   BigHero, BookAndAsk, SectionHead, ColourCard, PageFaq, PlainCard,
-  Numbered, TaughtBy,
+  Numbered, TaughtBy, SkyWord,
 } from '@/components/site/page';
 import { CtaBand } from '@/components/site/CtaBand';
 import { IconStar } from '@/components/icons';
@@ -87,40 +87,42 @@ export default function Page() {
           question handed to WhatsApp rather than guessed at. White, because
           the cloud edge above is white and has to be the same colour as the
           band it hands over to. */}
+      {/* "K1 to E2" is the one fact a parent is hunting for on this page, so
+          it is the whole band: set enormous as an outline, in cloud, with
+          everything else moved below it. */}
       <Band tone="white">
         <Shell>
-          <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <SectionHead
-              align="left"
-              kicker="Who it is for"
-              title="K1 to E2"
-              intro="Preparation runs for the entry classes from K1 through to E2. Which one your child sits depends on their age and the class they are in now."
-            />
-            {/* Both cards used to be about us rather than about the reader —
-                one restated the sentence above it, and the other explained our
-                own editorial policy ("we will not restate official rules we
-                have not verified"), which answers a question no parent asked.
-                Each one is now a thing to do: ask us, or check the College. */}
-            <div className="grid gap-4">
-              <PlainCard title="Not sure which one?">
-                Send us your child’s age and current class and we will tell you
-                which entry class they would be applying for.
-                <span className="mt-5 block">
-                  <Btn href={waLink(waMessages.aitchison)} external event="whatsapp_click" arrow>
-                    Ask on WhatsApp
-                  </Btn>
-                </span>
-              </PlainCard>
-              <PlainCard title="Dates and criteria">
-                Entry points, ages and admission dates are set by Aitchison
-                College and they change from year to year. Check the current
-                ones on{' '}
-                <a href="https://aitchison.edu.pk" target="_blank" rel="noopener">
-                  aitchison.edu.pk
-                </a>{' '}
-                before you plan around them.
-              </PlainCard>
-            </div>
+          <p className="mx text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-mx-brick sm:text-[15px]">
+            Who it is for
+          </p>
+
+          <SkyWord>K1 to E2</SkyWord>
+
+          <p className="mx mx-auto max-w-[56ch] text-center text-lg font-medium leading-relaxed text-mx-ink/75 sm:text-xl">
+            Preparation runs for the entry classes from K1 through to E2. Which
+            one your child sits depends on their age and the class they are in
+            now.
+          </p>
+
+          <div className="mx-auto mt-14 grid max-w-4xl gap-5 sm:grid-cols-2">
+            <PlainCard title="Not sure which one?">
+              Send us your child’s age and current class and we will tell you
+              which entry class they would be applying for.
+              <span className="mt-5 block">
+                <Btn href={waLink(waMessages.aitchison)} external event="whatsapp_click" arrow>
+                  Ask on WhatsApp
+                </Btn>
+              </span>
+            </PlainCard>
+            <PlainCard title="Dates and criteria">
+              Entry points, ages and admission dates are set by Aitchison
+              College and they change from year to year. Check the current
+              ones on{' '}
+              <a href="https://aitchison.edu.pk" target="_blank" rel="noopener">
+                aitchison.edu.pk
+              </a>{' '}
+              before you plan around them.
+            </PlainCard>
           </div>
         </Shell>
       </Band>

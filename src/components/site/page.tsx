@@ -602,3 +602,49 @@ export function TaughtBy({
     </div>
   );
 }
+
+/* ------------------------------------------------------------ sky word ---- */
+
+/**
+ * One word set enormous, as an outline, sitting in a bank of cloud.
+ *
+ * The outline is `-webkit-text-stroke` with the width in `em`, not px, so it
+ * tracks the font size through the whole clamp — a 3px rule that looks right
+ * at 240px is a heavy slab at 56px on a phone. Prefixed, but every current
+ * browser supports it; if one ever does not, the fallback is a transparent
+ * word, so the `color` is set to the stroke colour first and only then
+ * overridden.
+ *
+ * The clouds sit behind and are sized in % of this block, so they keep their
+ * position relative to the word rather than drifting across it as the
+ * viewport changes. Butter on white, because white-on-white is nothing.
+ */
+export function SkyWord({
+  children, as: Tag = 'h2', stroke = '#263270',
+}: {
+  children: React.ReactNode;
+  as?: 'h1' | 'h2';
+  stroke?: string;
+}) {
+  return (
+    <div className="relative isolate py-6 sm:py-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <Cloud fill="#FDF0CE" className="mx-cloud-l absolute left-[-2%] top-[2%] w-[26%]" />
+        <Cloud fill="#FDF0CE" className="mx-cloud-r absolute right-[-3%] top-[18%] w-[30%]" />
+        <Cloud fill="#FFF8E8" className="absolute left-[24%] bottom-[-4%] w-[34%]" />
+        <Cloud fill="#FFF8E8" className="absolute right-[18%] top-[-6%] hidden w-[20%] sm:block" />
+      </div>
+
+      <Tag
+        className="mx-display relative text-center leading-[0.85] text-[clamp(56px,15vw,280px)]"
+        style={{
+          color: stroke,
+          WebkitTextStroke: `0.026em ${stroke}`,
+          WebkitTextFillColor: 'transparent',
+        }}
+      >
+        {children}
+      </Tag>
+    </div>
+  );
+}
